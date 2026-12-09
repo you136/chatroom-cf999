@@ -1,0 +1,1 @@
+{"description":"实时聊天室 Cloudflare 版（Worker + Durable Objects，免绑卡免费部署）","devDependencies":{"wrangler":"^4.0.0"},"name":"chatroom-cf999","private":true,"scripts":{"deploy":"wrangler deploy","dev":"wrangler dev"},"type":"module","version":"1.0.0"}

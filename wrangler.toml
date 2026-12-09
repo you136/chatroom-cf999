@@ -1,0 +1,22 @@
+name = "chatroom-cf999"
+main = "src/worker.js"
+compatibility_date = "2026-10-01"
+
+# 静态页面（public/ 目录原样托管）
+[assets]
+directory = "./public"
+binding = "ASSETS"
+run_worker_first = true
+
+# Durable Object（聊天室主体 + SQLite 存储，免费计划可用，免绑卡）
+[[durable_objects.bindings]]
+name = "CHAT"
+class_name = "ChatRoom"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["ChatRoom"]
+
+# 站长密码 SITE_PASSWORD 不写在这里：部署后在 Cloudflare 控制台
+# Workers → chatroom-cf → 设置 → 变量和机密 里添加（不设 = 公开访问）。
+# 这样重新部署也不会把密码冲掉。
